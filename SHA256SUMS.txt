@@ -1,0 +1,5 @@
+8ed63207df085c2047ab25981804f41f4912caa3f31c903430c1b165e8451301  ReadWorkshop-0.1.23-Windows-x64-en-US.msi
+9a1d3a51cca4ffefc5c363e8bd3bd1d1ead385fb2a6ee98e3e1f9bba8391fbca  ReadWorkshop-0.1.23-Windows-x64-ja-JP.msi
+b7a6c1d8088d0e870a149f93b56da5c1b9d5301b0b3526ebabb5ea55865dabbf  ReadWorkshop-0.1.23-Windows-x64-zh-CN.msi
+7df2d39f2694a4dd08d515f02d8ce085c1616f4b82c9d5e58bd1065434f6690f  ReadWorkshop-0.1.23-Windows-x64.zip
+2de20c09fbd3b6609656860f34d642bdceda74e5a4cbcba8025f7b02bb763b52  THIRD-PARTY-NOTICES.txt
