@@ -1,5 +1,6 @@
-2615987e29f9dc28c2db7beff8f3ea2ca69d2bf16e8262679bcaa484ab049823  ReadWorkshop-0.1.26-Windows-x64-en-US.msi
-1c52aff6be3f0e1e6e6114e18a09c6f8f8768c6187a70d4fc3337a5064dc9460  ReadWorkshop-0.1.26-Windows-x64-ja-JP.msi
-53e37792e12ab236fa8fcee6a7172d4922fe7176b595995d16b3195599859f7a  ReadWorkshop-0.1.26-Windows-x64-zh-CN.msi
-956e1f17aa5b6e40680c2a32c9208d9a3b7eb89840f208b416aa319862e813cf  ReadWorkshop-0.1.26-Windows-x64.zip
+895a9170ced0026022597a53687252479ac9ad8eb4c3098663964003239abc36  ReadWorkshop-0.2.0-Android.apk
+da004b28a5888f4c12ac777848da35c319aa0a65661d7b401356fdb141a974b8  ReadWorkshop-0.2.0-Windows-x64-en-US.msi
+76acaa15447599a6190a2164dc6c4631a4a63a4bd25897b2829b660ffe273c0d  ReadWorkshop-0.2.0-Windows-x64-ja-JP.msi
+ff937d4fb40b9f04aaaad1f6c4c8ac31122f252e7a451524f47c04eea7036e73  ReadWorkshop-0.2.0-Windows-x64-zh-CN.msi
+65df225d8287219e3afbe01f040546473012ec80e87c60dd09cfb0b4d7f5470a  ReadWorkshop-0.2.0-Windows-x64.zip
 cbb3ac169e926155857f5feb4146ecd012a1c23741e135fae824c8a0087ad5e3  THIRD-PARTY-NOTICES.txt
