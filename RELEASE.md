@@ -1,60 +1,55 @@
-![ReadWorkshop · 从一句摘录，回到原文。](media/cover-zh.png)
+# ReadWorkshop 0.1.26 · Private build 01
 
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
-
-# ReadWorkshop 0.1.23 · Windows x64
-
-**简体中文 · English · 日本語**　/　Windows x64 · Microsoft Edge WebView2
+**内部交接 / Internal handoff / 社内引き継ぎ**　·　Windows x64 + Android
 
 ## 简体中文
 
-**从一句摘录，回到原文。** 选中可复制的文字，点「写入手记」。在手记的阅读视图点出处链接，即可回看上下文。原批注须仍在同一书库，位置也需能核对。
-
-这一版把常用操作放回书页：右键或 `Shift+F10` 可以预览纸色、查找、批注、编辑、保存和打印。分页时页码放在页底留白处，双页分别编号。双击从书库打开文稿，不再把第二击当作正文选词。常用 Mermaid 流程图优先直连，切换窗口时可自动减弱动效。
-
-**先备份再升级。** 退出旧版前，先重试撤销或单独导出待恢复批次，它们不在 `.rwlib` 完整备份里。请在「阅读设置 → 界面语言」切换语言。原版 PDF 在 Windows 上限为 256 MiB、10,000 页，复杂页面可能更早达到上限。DOCX、XLSX 以内容预览为主。
-
-四个应用包任选一个。首次体验建议完整解压 ZIP，运行 `Start-Isolated.cmd`，不要直接打开 EXE。独立书库不能阻止写回磁盘，请使用文件副本。**Windows 未签名**，请确认来源并核对哈希；不要绕过系统保护。Android 未签名、不可直接安装，不列入附件。
+- **如何重建**：在全新的本地工作副本根目录执行下方命令，输出目录必须不存在。使用快照内已校验的前端包；不需要下载依赖。工具链须提前备齐，锁文件不等于已经安装依赖。不要手改生成的 JS。
+- **0.1.26**　Windows 根据 GPU 性能调整自定义窗口边框和缩放动效。桌面版为界面和阅读提供未经修改的 Noto Sans SC 与 Noto Serif SC（OFL-1.1），字体不可用时回退到系统字体。重排页面的页码上移，给底部留出更多空间。
+- **交付前**：在干净环境验证安装、跨语言升级、卸载与重新安装，人工验证剪贴板授权和打印。Android 需正式签名、真机与 SAF 验收。签名后须重做成品校验。没有合并或公开发布结论。
+- **范围**：不含开发者工具链、私钥、书库、运行日志或外部样本。恢复测试另需受控合成样本，不能使用真实书库替代。
 
 ## English
 
-**From a quote back to its source.** Select a passage and choose **Add to notebook**. In reading view, follow the source link to read the surrounding text. This needs the original annotation and a verifiable location in the same library.
-
-Right-click or press `Shift+F10` for paper previews, search, notes, editing, saving and printing. Page numbers sit in the lower margin, one per page in a spread. Double-clicking a book no longer selects text as it opens. Common Mermaid flows favor direct lines. Window transitions can ease off under load.
-
-**Back up before upgrading.** Retry undo or export pending recovery batches separately before exiting the old version. A full `.rwlib` backup excludes them. Switch languages in **Reading settings → Interface language**. Windows PDF limits are 256 MiB and 10,000 pages; complex pages can hit other limits sooner. DOCX and XLSX are content previews.
-
-Pick one of the four application packages. For a first look, extract the whole ZIP and run `Start-Isolated.cmd`, not the EXE. A separate library does not block disk writes. Test on copies. **Windows builds are unsigned.** Verify the source and hash; keep system protections enabled. The unsigned Android build cannot be installed as built and is not included.
+- **Rebuild:** Run the commands from the root of a fresh local working copy with unused output paths. Use the verified bundles in the snapshot. No download is needed with the toolchain already installed. Lockfiles are not installations. Do not edit generated JS by hand.
+- **0.1.26**　Windows adapts the custom frame and resize transitions to the GPU. The desktop UI and reader use unmodified Noto Sans SC and Noto Serif SC (OFL-1.1) with system font fallback. Page numbers sit higher on reflowable pages for more bottom clearance.
+- **Before distribution:** Validate installation, cross-language upgrades, removal and reinstall in a clean environment. Check clipboard permission and printing manually. Android still needs release signing, a device and the Storage Access Framework (SAF). Recheck artifacts after signing. No mainline merge or public release is implied.
+- **Scope:** No toolchains, private keys, libraries of books, raw logs or external fixtures. Recovery tests require separate controlled fixtures. Never substitute a real reader profile.
 
 ## 日本語
 
-**手帖の一節から、原文へ。** 文章を選んで「手帖に追記」を押し、手帖を「読む」に切り替えて出典を開くと、前後を読み返せます。同じ本棚に元の注釈が残り、位置を確認できる場合に限ります。
+- **再ビルド**：新しい作業コピーのルートで、未使用の出力先を指定して下記コマンドを実行します。同梱の検証済みフロントエンドを使います。必要な開発環境があればダウンロードは不要です。ロックファイルだけではツールは揃いません。生成済みの JS は直接編集しないでください。
+- **0.1.26**　Windows では GPU の性能に応じてウィンドウ枠とサイズ変更時の動きを調整します。デスクトップ版の操作画面と本文には、改変していない Noto Sans SC と Noto Serif SC（OFL-1.1）を同梱し、利用できない場合はシステムフォントで表示します。リフロー時はページ番号を少し上に移し、下端に余白を設けました。
+- **配布前**：クリーン環境でインストール、言語をまたぐ更新、削除、再インストールを確認します。クリップボードの許可と印刷は手動で、Android は正式署名後に実機と SAF で検証してください。署名後はファイルの再検証が必要です。本流への統合や公開を示すものではありません。
+- **対象外**：開発環境、秘密鍵、本棚データ、生ログ、外部の試験資料は含めません。復元試験には別途管理された検証用データが必要です。利用者の本棚を使わないでください。
 
-右クリックまたは `Shift+F10` で用紙の色を試したり、検索、注釈、編集、保存、印刷を行ったりできます。ページ番号は下の余白に、見開きでは左右別々に表示します。本棚でダブルクリックしても、開いた本文が誤って選択されなくなりました。一般的な Mermaid の図は直線を優先し、負荷が高いときは画面の動きを自動で抑えられます。
+## Tools · 工具链 · 開発環境
 
-**更新前にバックアップをお取りください。** 復元待ちの本は `.rwlib` に含まれません。旧版を終了する前に復元を再試行するか、別途書き出してください。言語の切り替えは「読書設定 → 表示言語」から。Windows での PDF の上限は 256 MiB、10,000 ページです。複雑なページではこれより小さくても開けない場合があります。DOCX と XLSX は内容のプレビューが中心です。
-
-アプリは四つのうち一つを選んでください。初めての方は ZIP 全体を展開し、EXE ではなく `Start-Isolated.cmd` を開きます。本棚を分けても原本に書き込めるため、コピーでお試しください。**Windows 版は未署名です。** 入手元とハッシュを確認し、OS の保護機能は無効にしないでください。Android 版は未署名でそのままではインストールできないため、配布対象外です。
-
-## Assets · 文件清单 · ファイル一覧
-
-| Windows x64 | v0.1.23 |
+| Target | Prerequisites |
 | --- | --- |
-| 独立书库 / Separate library / 独立した本棚 | `ReadWorkshop-0.1.23-Windows-x64.zip` |
-| 简体中文 MSI | `ReadWorkshop-0.1.23-Windows-x64-zh-CN.msi` |
-| English MSI | `ReadWorkshop-0.1.23-Windows-x64-en-US.msi` |
-| 日本語 MSI | `ReadWorkshop-0.1.23-Windows-x64-ja-JP.msi` |
-| 校验值 / Checksums / ハッシュ値 | `SHA256SUMS.txt` |
-| 第三方许可 / Third-party notices / ライセンス | `THIRD-PARTY-NOTICES.txt` |
-
-## SHA-256 · PowerShell
-
-在下载目录中运行，逐位对照对应文件的校验值。哈希不代表发布者身份。  
-Run in your download folder. Match the full hash for your file; it does not authenticate the publisher.  
-ダウンロード先で実行し、該当ファイルのハッシュ全体を照合します。発行元の証明にはなりません。
+| Checks | Node.js 24, Python 3.11 |
+| Windows x64 | MSVC x64, Windows SDK, WiX 3.14, WebView2 SDK `1.0.2792.45` (`RW_WIX`, `RW_WEBVIEW2_SDK`) |
+| Android | JDK 17, Android SDK 35, Build Tools `36.0.0` (`JAVA_HOME`, `ANDROID_HOME`) |
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ReadWorkshop-0.1.23-Windows-x64.zip
+node --test src/web/checks/release-i18n.cjs
+node --test --test-isolation=none src/web/checks/ui1.mjs src/web/checks/ui2.mjs src/web/checks/flow-routing.mjs
+node src/web/checks/r025-epub.cjs tmp/r025-epub
+node src/web/checks/r025-markdown.cjs tmp/r025-markdown
+node src/web/checks/r025-export-project.cjs tmp/r025-export-project
+python -B -X utf8 src/native/tools/build.py windows --shell src/web/shell --out tmp/windows-026
+python -B -X utf8 src/native/tools/build.py android --shell src/web/shell --out tmp/android-026
+node src/web/checks/r025-native.cjs tmp/windows-026/ReadWorkshop.exe tmp/r025-native tmp/android-026/ReadWorkshop-Android-release-unsigned.apk
 ```
 
-MSI：把 ZIP 名替换为所选文件名。 / Substitute the chosen MSI name. / 選んだ MSI のファイル名に置き換えてください。
+## Inputs · 输入与读回 · 入力と検証
+
+`src/web/shell` → `src/native/tools/build.py` → Windows `ReadWorkshop.exe` + MSI / Android `ReadWorkshop-Android-release-unsigned.apk`
+
+`locks/poc3` → Playwright · `locks/poc4` → PDF.js · `locks/poc5` → esbuild + CodeMirror · `src/web/markdown` → Markdown
+
+`release/INPUTS.sha256` · `release/dependencies.json` · `release/build.json` · `release/Start-Isolated.cmd`
+
+重新打包不保证相同的安装包哈希，请逐包读回。`Start-Isolated.cmd` 需要与 `ReadWorkshop.exe` 放在同一个可写目录。  
+Installer hashes may vary between builds. Inspect each new package. Place `Start-Isolated.cmd` beside `ReadWorkshop.exe` in a writable folder.  
+再ビルドでインストーラーのハッシュが変わる場合があります。都度内容を検証してください。`Start-Isolated.cmd` は `ReadWorkshop.exe` と同じ書き込み可能なフォルダーに置きます。
