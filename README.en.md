@@ -20,7 +20,7 @@
 - **Long-PDF Pagination & Cross-Page Copy Hardening:** Faster background PDF text reflow without spread page-skipping or total-page count stalls; full cross-page copy preservation across hundreds of unmounted pages in continuous scroll.
 - **Offline OCR Proofreading & Draft Safety:** Apply proofread OCR text directly to your local library's text layer (keeping original PDF bytes untouched) for search, TTS, and 6-format text export; locks target page across window resizes, preserves completed pages on mid-batch cancel, and protects unsaved drafts on window close.
 - **Annotation Round-Trip & Library Submenu:** Restores exact spread columns, font preferences, and in-page vertical offsets when jumping between original and OCR-enhanced pages; unifies Library Management with the popup submenu style.
-- **HTTPS-Only LAN Book Drop & Redesigned Trilingual MSI Setup:** Windows temporary LAN transfer now enforces HTTPS via statically linked OpenSSL 3.5.10; the Windows x64 MSI installer features a new Coastal Pine & Archival Paper split UI with a live byte-driven progress bar, stage/filename status readout, Repair/Uninstall maintenance mode, and safe cancel-rollback confirmation.
+- **HTTPS-Only LAN Book Drop & Single Multi-Language MSI Setup:** Windows temporary LAN transfer now enforces HTTPS via statically linked OpenSSL 3.5.10; the Windows x64 MSI installer ships as a **single multi-language auto-adaptive `.msi`** (`en-US` / `zh-CN` / `ja-JP`) featuring a Coastal Pine & Archival Paper split UI, live byte-driven progress bar, stage/filename status readout, Repair/Uninstall maintenance mode, and safe cancel-rollback confirmation.
 
 ![Night writing view: Markdown source on the left with offline flowchart preview on the right](media/writer-en.png)
 
@@ -39,7 +39,7 @@
 
 Download from **Releases → v0.2.0-r13 → Assets** ([full asset list](RELEASE.md)):
 
-1. **Per-User MSI Installer (`zh-CN` / `en-US` / `ja-JP`):** Installs for your Windows account without administrator elevation, featuring live progress feedback and Repair/Uninstall maintenance. UI language can still be switched anytime inside Reading Settings. **Back up your library (`.rwlib`) and close any running ReadWorkshop instance before upgrading from an earlier 0.2.0 build.**
+1. **Single Multi-Language Per-User MSI (`ReadWorkshop-0.2.0-r13-Windows-x64.msi`):** Automatically adapts setup UI language to Simplified Chinese, Japanese, or English without administrator elevation, featuring live progress feedback and Repair/Uninstall maintenance. UI language can still be switched anytime inside Reading Settings. **Back up your library (`.rwlib`) and close any running ReadWorkshop instance before upgrading from an earlier 0.2.0 build.**
 2. **Separate-Library Portable ZIP:** Extract `ReadWorkshop-0.2.0-r13-Windows-x64.zip` to a writable local folder and run `Start-Isolated.cmd` (`Library\Profile` stays inside that folder). Launching `ReadWorkshop.exe` directly opens the regular user library.
 3. **Android:** The zero-permission v3-signed Android 9+ APK remains available under the `v0.2.0` release.
 

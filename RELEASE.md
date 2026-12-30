@@ -43,13 +43,11 @@
 
 | Platform / 平台 | Package / 文件 |
 | --- | --- |
+| Windows x64 多语言自适应安装程序（简中 / English / 日本語） | `ReadWorkshop-0.2.0-r13-Windows-x64.msi` |
 | Windows x64 独立书库便携包 / Portable ZIP | `ReadWorkshop-0.2.0-r13-Windows-x64.zip` |
-| Windows x64 简体中文安装程序 (LCID 2052) | `ReadWorkshop-0.2.0-r13-Windows-x64-zh-CN.msi` |
-| Windows x64 English Installer (LCID 1033) | `ReadWorkshop-0.2.0-r13-Windows-x64-en-US.msi` |
-| Windows x64 日本語インストーラー (LCID 1041) | `ReadWorkshop-0.2.0-r13-Windows-x64-ja-JP.msi` |
 | SHA-256 校验清单 / Checksums | `SHA256SUMS.txt` |
 | 第三方开源许可声明 / Third-party notices | `THIRD-PARTY-NOTICES.txt` |
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\ReadWorkshop-0.2.0-r13-Windows-x64-zh-CN.msi, .\ReadWorkshop-0.2.0-r13-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\ReadWorkshop-0.2.0-r13-Windows-x64.msi, .\ReadWorkshop-0.2.0-r13-Windows-x64.zip
 ```
