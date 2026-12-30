@@ -1,30 +1,46 @@
-**简体中文** · [English](README.en.md) · [日本語](README.ja.md)　｜　**私有工程** · [构建与验收](RELEASE.md)
+**简体中文**　·　[English](README.en.md)　·　[日本語](README.ja.md)　｜　[0.2.0-r13 版本说明与文件清单](RELEASE.md)
 
-![ReadWorkshop 0.2.0 · 阅读、批注、写作](media/cover-zh.png)
+![ReadWorkshop · 从一句摘录，回到原文。](media/cover-zh.png)
 
-# 一本书库，两端共用的离线读写界面
+# 一本书库，回到原文的离线读写工作台
 
-ReadWorkshop 把 PDF、无 DRM 的 EPUB 与 AZW3/MOBI、Office 文稿（DOCX/XLSX）、摘录和 Markdown 手记放在本机。用户从一条批注回到原文时，程序需要找到**同一份文档里的那段文字**，不能只记一个可能因换字体而改变的页码。这也是本版处理重排、切换窗口和恢复书库时要保护的内容。
+**ReadWorkshop（阅读工坊）** 把 PDF、无 DRM 的 EPUB 与 AZW3/MOBI、Office 文稿（DOCX/XLSX）、摘录批注和 Markdown 手记放在本机。无需登录，默认零外联、零监听端口，文档不会自动上传。
 
-**0.2.0**　新增 PDF 元数据清理、页眉页脚与斜向水印、页面图片 ZIP 批量导出、当前页插图、多页批量离线 OCR 与双击空白边缘切白边；新增净室无 DRM AZW3/MOBI 阅读（严格拒止 DRM）、DOCX 未知 XML 保留式段落/表格写回与 XLSX 多工作表 37 函数实时重算网格；书架升级 Neat Reader 风格图书分组、电子书封面与 PDF/DOCX/XLSX 首页实时缩略图、独立全宽分类行、原生日语字体栈及应用品牌/常见分类名离线三语联动（`阅读工坊` / `ReadWorkshop` / `読書工房`）；新增默认关闭的四要素自选目录/`.rwsync` 增量幂等同步与临时局域网传书（默认零监听端口）；Windows 支持 `--commercial` `OS/2.fsType` 字体嵌入门禁与 `--sign-sha1` Authenticode 签名链，Android 支持 `--android-keystore`（APK Signature Scheme v3/v2）直出可安装签名包及新格式系统关联（零权限）。
+> 潮水每天来两次，留下的却不是同一条线。  
+> ——《沿岸手记》· 北码头　[看阅读界面实图](media/reader-zh.png)
 
-> **仅限授权维护者。** 这是 0.2.0 的独立构建快照，不等于主线已合并或产品已发布。不要公开此仓库、源码归档、构建记录或未签名 APK。
+1. **选中原句**　在书页上划选可复制的文字（或对扫描页执行本机离线 OCR 并校对应用）。
+2. **写入手记**　点「写入手记」，引文与出处锚点一起写入 Markdown 手记。
+3. **回到原文**　在手记阅读视图点击出处链接，跨越字体切换与版式重排，精准定位回原文档上下文。
 
-![Windows 夜间写作实图：Markdown 源码与本地流程图预览](media/writer-zh.png)
+---
 
-## 从哪里开始
+## 0.2.0-r13 重点更新（Windows x64）
 
-| 任务 | 入口 | 改动时必须保留 |
-| --- | --- | --- |
-| 交互与语言 | [界面](src/web/shell/desk.js) · [文案](src/web/shell/words.js) | 中、英、日的标签、快捷键提示和朗读名称一起改。切换语言不翻译已有内容。 |
-| 阅读与图表 | [阅读器](src/web/shell/reader.js) · [流程图](src/web/markdown/flow-layout.mjs) | 页码不遮原页，双击开书不误选，图表预览不改 Markdown 原文。 |
-| 书库与保存 | [书库](src/web/shell/library.mjs) · [原件写回](src/web/shell/source-save.mjs) | 本地工作副本、另存、写回是三件事。临时恢复批次不进全库备份。 |
-| 平台边界 | [Windows](src/native/windows/desk.cpp) · [Android](src/native/android/src/DeskActivity.java) | 仅处理用户授权的本地文件。界面使用内嵌资源，不能依赖在线脚本。 |
+- **长 PDF 阅读、分页与跨页复制加固**：优化后台分批排版吞吐并消除双页翻页漏读与页码停顿；单页连续滚动与未展开页面支持跨数百页完整复制中间正文。
+- **离线 OCR 校对闭环与草稿保护**：识别并校对后可直接应用至当前书库文字层（保留原 PDF 字节不变），支持复制、朗读与六种文字格式导出；新增窗口缩放后目标页锁定、批量识别中途关闭保留已完成页及关窗未保存提醒。
+- **跨页批注往返与弹出式书库菜单**：修复混含 OCR 页与原版页时的跨页/跨书批注返回栏位、字体与页内行位置恢复；书库管理统一采用弹出式二级面板。
+- **纯 HTTPS 局域网传书与全新三语安装界面**：Windows 临时局域网传书升级为纯 HTTPS（静态链接 OpenSSL 3.5.10）；全新设计松墨海岸与暖宣纸风格三语 MSI 安装程序，支持实时字节进度条、阶段与当前处理文件显示、已安装修复/卸载维护模式及中途取消自动回滚确认。
 
-## 本版交接
+![夜间写作：左侧编辑 Markdown 源码，右侧实时渲染本地流程图](media/writer-zh.png)
 
-- **Windows x64**：同一 EXE，三种当前用户 MSI 和一个独立书库 ZIP。阅读设置可切换语言，日文菜单给「名前を付けて保存…」留出完整一行。尚未签名。
-- **Android**：`app.readworkshop`，API 28 起、目标 35，请求权限 `0` 项，系统桌面名按语言显示 `阅读工坊` / `ReadWorkshop` / `読書工房` 并支持 PDF/EPUB/DOCX/XLSX/AZW3/Markdown 系统打开与分享。默认产出对齐未签名包，传入本地密钥库可由 `apksigner` 直出 v3 签名可安装包 `ReadWorkshop-0.2.0-Android.apk`（已在 Android 16 模拟器飞行模式完成 SAF 多格式导入与重启持久化实测；物理各厂商 ROM 真机仍待人工抽检）。
-- **格式边界**：DOCX/XLSX 为结构化近似预览与保未知 XML 节点的受控文本/单元格公式写回（37 个常用函数实时重算，未支持函数保留原缓存值），不是完整桌面排版套打套件；AZW3/MOBI 仅支持无 DRM 个人副本；Windows 离线 OCR 依赖本机已安装识别语言。自选同步与局域网传书默认关闭且零后台外联。
+## 支持格式与能力边界
 
-[构建命令和未验项目](RELEASE.md) · [输入指纹](release/INPUTS.sha256) · [依赖与声明](release/dependencies.json) · [成品校验记录](release/build.json)
+| 格式 | 本机支持能力与边界 |
+| --- | --- |
+| **PDF** | 阅读、双页/连续排版、页眉页脚/水印、元数据清理、页面转图片 ZIP、双击切白边、多页离线 OCR 与批注导出（原文件默认不改写）。 |
+| **EPUB · AZW3 / MOBI** | 仅支持无 DRM 个人副本（严格拒止 DRM 保护文件）；支持自定义字体重排、封面提取、目录跳转与原文批注回跳。 |
+| **Markdown · UTF-8 TXT** | 连续写作与分屏预览、离线 Mermaid 流程图与 KaTeX 公式、表格编辑；获用户授权后可安全写回原件并保留 `.rw-original` 备份。 |
+| **DOCX · XLSX** | 结构化近似预览与保留未知 OOXML 节点的段落/表格写回；XLSX 支持多工作表网格与 37 个常用公式函数实时重算。 |
+
+## 选择安装方式
+
+> **首次试用或覆盖升级提示**：Windows 安装包暂未附商业发行商数字签名，请勿关闭系统安全保护，下载后先对照 [SHA256SUMS.txt](SHA256SUMS.txt) 核对哈希。运行依赖系统已安装的 Microsoft Edge WebView2 运行时。
+
+在本仓库 **Releases → v0.2.0-r13 → Assets** 中按需下载（[查看完整资产清单](RELEASE.md)）：
+
+1. **日常安装（三语 MSI 安装包）**：按界面语言选择 `zh-CN`、`en-US` 或 `ja-JP` MSI（应用内仍可随时切换三语界面）。仅为当前 Windows 账户安装，无需管理员权限，内置实时进度条及修复/卸载维护界面。**从旧版 0.2.0 升级前，请先在「阅读设置」中导出 `.rwlib` 书库备份并退出旧版程序。**
+2. **独立书库便携包（ZIP）**：完整解压 `ReadWorkshop-0.2.0-r13-Windows-x64.zip` 到本机可写新目录，双击 `Start-Isolated.cmd`（窗口标题含「独立书库」，数据存于解压目录下的 `Library\Profile`）。直接运行 `ReadWorkshop.exe` 则打开常规书库。
+3. **Android 端**：Android 9+ 零权限 v3 签名安装包仍可在历史 `v0.2.0` Release 中获取；跨端同步前建议先在桌面端导出备份。
+
+本仓库提供公开使用说明、校验清单与发行安装包，不开放私有工程源码。第三方开源组件与字体许可详见 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) 及便携包 `notices\` 目录。

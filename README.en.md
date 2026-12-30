@@ -1,30 +1,46 @@
-[简体中文](README.md) · **English** · [日本語](README.ja.md)　|　**Private engineering** · [Build and verification](RELEASE.md)
+[简体中文](README.md)　·　**English**　·　[日本語](README.ja.md)　｜　[0.2.0-r13 Release Notes and Files](RELEASE.md)
 
-![ReadWorkshop 0.2.0 · Read, annotate, write](media/cover-en.png)
+![ReadWorkshop · From a quote back to its source.](media/cover-en.png)
 
-# One local library, one reading surface across two hosts
+# One local library, from a quote back to its source
 
-ReadWorkshop keeps PDFs, DRM-free EPUB and AZW3/MOBI ebooks, DOCX/XLSX documents, clippings and Markdown notes on the device. When someone follows a note back to its source, the reader needs to find **the passage in the same document**, not just a page number that may have changed with the font. That distinction matters during reflow, window transitions and recovery.
+**ReadWorkshop** brings PDF, DRM-free EPUB and AZW3/MOBI ebooks, DOCX/XLSX documents, annotations, and Markdown notebooks together on your device. No account required, zero background network connections by default, and no automatic uploads.
 
-**0.2.0**　Adds PDF metadata scrubbing, headers/footers/watermarks, batch page-image ZIP export, page image insertion, multi-page offline OCR, and double-click margin trim; clean-room DRM-free AZW3/MOBI reading (strictly refusing DRM), surgical unknown-XML-preserving DOCX block/cell write-back, and a multi-sheet XLSX 37-function formula grid; Neat Reader style book grouping, real ebook cover and PDF/DOCX/XLSX first-page/sheet thumbnails, dedicated multi-line category rows, native Japanese typography (`:lang(ja)`), and trilingual app/launcher branding (`阅读工坊` / `ReadWorkshop` / `読書工房`) with offline common-category translation; opt-in self-owned folder/`.rwsync` delta sync and temporary LAN Wi-Fi Book Drop (zero listening sockets by default); plus Windows `--commercial` `OS/2.fsType` font gating, optional `--sign-sha1` Authenticode signing, and Android `--android-keystore` v3 APK signing with zero-permission multi-format intent filters.
+> The tide returns twice a day. It never leaves the same line.  
+> — Coastal log · North Pier　[View reading desk](media/reader-en.png)
 
-> **For authorized maintainers only.** This is a standalone 0.2.0 build snapshot. It does not indicate a mainline merge or publication. Keep this repository, source archives, build records and the unsigned APK private.
+1. **Select a passage** — Drag across text on the page (or run offline OCR on scanned pages and proofread).
+2. **Add to notebook** — Keep the quotation and its verifiable source anchor together in Markdown.
+3. **Jump back to context** — Follow the citation link in reading view to return to the exact passage across font changes and layout reflows.
 
-![Windows night view with Markdown source beside an offline flowchart preview](media/writer-en.png)
+---
 
-## Where to start
+## What's New in 0.2.0-r13 (Windows x64)
 
-| Task | Entry points | Preserve |
-| --- | --- | --- |
-| Interaction and locales | [Shell](src/web/shell/desk.js) · [Strings](src/web/shell/words.js) | Update Chinese, English and Japanese labels, shortcut hints and accessible names together. Leave saved content alone. |
-| Reading and diagrams | [Reader](src/web/shell/reader.js) · [Flow layout](src/web/markdown/flow-layout.mjs) | Keep folios off the original content. Opening a book must not select text. Previewing a diagram must not rewrite Markdown. |
-| Library and files | [Library](src/web/shell/library.mjs) · [Save original](src/web/shell/source-save.mjs) | Distinguish local drafts, copies and write-back. Full backups exclude pending recovery batches. |
-| Host boundaries | [Windows](src/native/windows/desk.cpp) · [Android](src/native/android/src/DeskActivity.java) | Restrict document access to user-authorized local files. Load bundled assets without remote scripts. |
+- **Long-PDF Pagination & Cross-Page Copy Hardening:** Faster background PDF text reflow without spread page-skipping or total-page count stalls; full cross-page copy preservation across hundreds of unmounted pages in continuous scroll.
+- **Offline OCR Proofreading & Draft Safety:** Apply proofread OCR text directly to your local library's text layer (keeping original PDF bytes untouched) for search, TTS, and 6-format text export; locks target page across window resizes, preserves completed pages on mid-batch cancel, and protects unsaved drafts on window close.
+- **Annotation Round-Trip & Library Submenu:** Restores exact spread columns, font preferences, and in-page vertical offsets when jumping between original and OCR-enhanced pages; unifies Library Management with the popup submenu style.
+- **HTTPS-Only LAN Book Drop & Redesigned Trilingual MSI Setup:** Windows temporary LAN transfer now enforces HTTPS via statically linked OpenSSL 3.5.10; the Windows x64 MSI installer features a new Coastal Pine & Archival Paper split UI with a live byte-driven progress bar, stage/filename status readout, Repair/Uninstall maintenance mode, and safe cancel-rollback confirmation.
 
-## Handoff
+![Night writing view: Markdown source on the left with offline flowchart preview on the right](media/writer-en.png)
 
-- **Windows x64:** Three per-user MSI locales and a separate-library ZIP share one executable. Language can change in the app. The Japanese menu now keeps “Save as” on one line. No publisher signature yet.
-- **Android:** `app.readworkshop`, minimum API 28, target 35, zero requested permissions, localized launcher names (`阅读工坊` / `ReadWorkshop` / `読書工房`), and system `VIEW`/`SEND` intents for PDF/EPUB/DOCX/XLSX/AZW3/Markdown. Builds an aligned unsigned APK by default and produces an installable v3-signed `ReadWorkshop-0.2.0-Android.apk` when `--android-keystore` is supplied (verified offline on Android 16 AVD via SAF; physical OEM devices remain to be tested manually).
-- **Format limits:** DOCX/XLSX provide structured previews and surgical unknown-XML-preserving write-back (37 spreadsheet functions recalculated live; unsupported formulas retain cached values), not full Office page layout fidelity. AZW3/MOBI strictly rejects DRM. Windows OCR depends on installed OS languages. Sync and LAN Book Drop are disabled by default with zero background network traffic.
+## Supported Formats & Boundaries
 
-[Commands and open checks](RELEASE.md) · [Input hashes](release/INPUTS.sha256) · [Dependencies and notices](release/dependencies.json) · [Build record](release/build.json)
+| Format | Capabilities & Boundaries |
+| --- | --- |
+| **PDF** | Single/spread reading, headers/footers/watermarks, metadata scrubbing, page-image ZIP export, double-click margin trim, batch offline OCR, and annotated PDF export. |
+| **EPUB · AZW3 / MOBI** | DRM-free personal files only (DRM-protected files are strictly refused); bundled/custom font reflow, cover previews, TOC navigation, and passage-accurate back-links. |
+| **Markdown · UTF-8 TXT** | Distraction-free or split-pane live writing, offline Mermaid diagrams and KaTeX math, table editing, and opt-in original-file write-back with `.rw-original` backup. |
+| **DOCX · XLSX** | Structured previews and surgical unknown-XML-preserving paragraph/table write-back; multi-sheet XLSX grid with live recalculation across 37 common functions. |
+
+## Choose Your Package
+
+> **First launch & upgrade note:** Windows packages do not carry a commercial Authenticode publisher signature yet. Keep Windows protections enabled and verify downloads against [SHA256SUMS.txt](SHA256SUMS.txt). Microsoft Edge WebView2 Runtime is required.
+
+Download from **Releases → v0.2.0-r13 → Assets** ([full asset list](RELEASE.md)):
+
+1. **Per-User MSI Installer (`zh-CN` / `en-US` / `ja-JP`):** Installs for your Windows account without administrator elevation, featuring live progress feedback and Repair/Uninstall maintenance. UI language can still be switched anytime inside Reading Settings. **Back up your library (`.rwlib`) and close any running ReadWorkshop instance before upgrading from an earlier 0.2.0 build.**
+2. **Separate-Library Portable ZIP:** Extract `ReadWorkshop-0.2.0-r13-Windows-x64.zip` to a writable local folder and run `Start-Isolated.cmd` (`Library\Profile` stays inside that folder). Launching `ReadWorkshop.exe` directly opens the regular user library.
+3. **Android:** The zero-permission v3-signed Android 9+ APK remains available under the `v0.2.0` release.
+
+This repository hosts public documentation, checksums, and release binaries; application source code remains private. Third-party software and font notices are provided in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and inside `notices\` in the portable ZIP.
